@@ -41,6 +41,7 @@ button:hover:not(:disabled):before,button:focus-visible:before{content:"♥";pos
 .building{box-shadow:none}.street{background:#000;border-top:4px solid #fff}
 #quit{display:none;align-self:center;margin:8px;padding:6px 16px;font-size:13px;color:#fff;border-color:#fff}
 @media(max-width:620px){.screen{min-height:calc(100vh - 62px)}}
+.grades{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px}.grades button{padding:8px 14px;font-size:17px}.grades button.sel{color:#ff0;border-color:#ff0}.grades button:hover:not(:disabled):before,.grades button:focus-visible:before{display:none}
 </style></head><body><main id="game">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="dolphin" viewBox="0 0 175 145"><g stroke="#10243a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
@@ -60,7 +61,7 @@ button:hover:not(:disabled):before,button:focus-visible:before{content:"♥";pos
 <path d="M44 104L53 92L62 104L71 92L79 104L88 92L96 104" fill="none" stroke="#fff" stroke-width="4"/></symbol></defs></svg>
 <script>document.getElementById('starshape').setAttribute('points',Array.from({length:24},(_,i)=>{const r=i%2?40:68,a=(-90+i*15)*Math.PI/180;return(70+r*Math.cos(a)).toFixed(1)+','+(74+r*Math.sin(a)).toFixed(1)}).join(' '))</script>
 
-<section id="menu" class="screen active"><div class="chapter">A KAZAKHSTAN INFORMATICS ADVENTURE</div><div class="logo">STARFALL</div><div class="art"><svg viewBox="0 0 175 145"><use href="#dolphin"/></svg></div><h2>THE LEGEND OF BYTE FIN</h2><p class="hint">A darkness has covered the Algorithm Kingdom. Guide Byte Fin — a dolphin with legs and a sword — through a gauntlet of black-star creatures. Answer informatics questions to earn your moves.</p><button class="primary" onclick="startGame()">▶ START</button><p class="hint">Grades 7–11 · Algorithms · Python · Logic · Data · Networks</p></section>
+<section id="menu" class="screen active"><div class="chapter">A KAZAKHSTAN INFORMATICS ADVENTURE</div><div class="logo">STARFALL</div><div class="art"><svg viewBox="0 0 175 145"><use href="#dolphin"/></svg></div><h2>THE LEGEND OF BYTE FIN</h2><p class="hint">A darkness has covered the Algorithm Kingdom. Guide Byte Fin — a dolphin with legs and a sword — through a gauntlet of black-star creatures. Answer informatics questions to earn your moves.</p><p class="hint">CHOOSE YOUR GRADE</p><div class="grades" id="grades"></div><button class="primary" onclick="startGame()">▶ START</button><p class="hint">Kazakhstan informatics curriculum · Grades 3–11 · Algorithms · Python · Logic · Data · Networks</p></section>
 <section id="question" class="screen"><div class="top"><span>HP <b id="hp">100</b>　⚔ DMG <b id="dmg">25</b>　★ <b id="score">0</b>　ENEMY HP <b id="qehp">70</b></span><span id="progress">QUESTION 1</span></div><div class="chapter">BYTE FIN'S CHALLENGE</div><div class="question" id="qtext"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback">Choose the correct answer to earn a turn.</div></section>
 <section id="action" class="screen"><div class="chapter">CORRECT ANSWER — YOUR TURN</div><div class="logo" style="font-size:clamp(28px,5vw,48px)">WHAT WILL BYTE FIN DO?</div><p class="hint">Choose one action. The black star responds after your move.</p><div class="action-grid"><button class="action-card" onclick="act('attack')"><span>⚔️</span><b>ATTACK</b><small>Sword strike against the black star</small></button><button class="action-card" onclick="act('heal')"><span>💚</span><b>HEAL</b><small>Restore 25 HP</small></button><button class="action-card" onclick="act('upgrade')"><span>🛡️</span><b>UPGRADE</b><small>Increase sword damage by 10</small></button></div></section>
 <section id="battle" class="screen"><div class="top"><span>BYTE FIN HP <b id="bhp">100</b>　BLACK STAR HP <b id="ehp">70</b></span><span id="round">ENCOUNTER 1</span></div><div class="field"><div class="fighter" id="player"><div class="dolphin"><svg viewBox="0 0 175 145"><use href="#dolphin"/></svg></div><div class="name">BYTE FIN</div><div class="bar"><i id="pbar"></i></div></div><div class="fighter" id="enemy"><div class="star"><svg viewBox="0 0 140 148"><use href="#star"/></svg></div><div class="name">VOID STAR</div><div class="bar" id="enemybar"><i></i></div></div></div><div class="log" id="log">The encounter begins...</div></section>
@@ -96,23 +97,100 @@ const bank=[
 [11,"Which is a Boolean value in Python?",["'hello'","3.14","True","[1, 2]"],2],
 [11,"What does encryption do?",["Compresses files","Transforms information to help keep it secret","Deletes metadata","Makes a PC faster"],1]
 ];
+const extra=[
+[3,"Which device do you use to type text?","Keyboard","Monitor","Speaker","Printer"],
+[3,"What does a computer mouse help you do?","Move the pointer and click","Print pages","Store files","Play music only"],
+[3,"Which device shows pictures from the computer?","Monitor","Keyboard","Mouse","Microphone"],
+[3,"Where do we keep files to stay organized?","In folders","In the speaker","In the mouse","Under the screen"],
+[3,"Which is a safe password habit?","Keep it secret","Tell it to a stranger","Write it on the school board","Always use 1234"],
+[3,"A sequence of steps to do something is called...","An algorithm","A virus","A monitor","A printer"],
+[3,"Which key makes a capital letter when held with a letter?","Shift","Space","Enter","Esc"],
+[3,"Which key puts a space between words?","Space bar","Enter","Shift","Delete"],
+[3,"A stranger writes to you online. What do you do?","Tell a trusted adult","Send your address","Share your photo","Send your password"],
+[3,"Which program is used to draw pictures?","A graphics editor","A calculator","A web server","An antivirus"],
+[4,"What is the main screen of the operating system called?","Desktop","Modem","Printer tray","Power cable"],
+[4,"Which file ending is usually a simple text file?",".txt",".mp3",".png",".exe"],
+[4,"In Scratch, how do you build a program?","Snap blocks together","Type a long essay","Plug in cables","Draw on paper"],
+[4,"What is a loop in programming?","Repeating commands","Deleting a file","A broken cable","A picture format"],
+[4,"What is the Internet?","A global network of computers","One huge computer","A type of keyboard","A text editor"],
+[4,"Which one is a web browser?","Google Chrome","Microsoft Word","Paint","Scratch"],
+[4,"What does the Save command do?","Stores the file so it is not lost","Shuts down the PC","Deletes the file","Makes the file bigger"],
+[4,"Which one is an output device?","Printer","Keyboard","Mouse","Scanner"],
+[4,"What is a sprite in Scratch?","A character or object in a project","A virus","A keyboard shortcut","A kind of folder"],
+[4,"Which shortcut copies selected text?","Ctrl + C","Ctrl + V","Ctrl + X","Ctrl + Z"],
+[5,"Which is the smallest unit of information?","Bit","Byte","Kilobyte","Megabyte"],
+[5,"How many bits are in one byte?","8","4","10","16"],
+[5,"Which one is a storage device?","USB flash drive","Mouse","Speaker","Webcam"],
+[5,"Which part processes data in a computer?","Processor (CPU)","Monitor","Speaker","Router"],
+[5,"What is RAM used for?","Temporary memory for running programs","Printing","Connecting to Wi-Fi","Drawing pictures"],
+[5,"Which algorithm type runs steps one after another with no choices?","Linear","Branching","Cyclic","Random"],
+[5,"Which flowchart shape marks the start or end?","Oval","Diamond","Rectangle","Triangle"],
+[5,"In a text editor, what does Ctrl + Z do?","Undoes the last action","Copies text","Pastes text","Saves as"],
+[5,"What is a computer virus?","A harmful program","A hardware part","A search engine","A folder type"],
+[5,"What is a file extension?","The ending of a name showing the file type","The file size","The file owner","The folder colour"],
+[6,"A network inside one building is called a...","LAN","WAN","GPS","USB"],
+[6,"What is a URL?","The address of a web page","A keyboard key","A video format","A type of virus"],
+[6,"In a spreadsheet, B3 means...","Column B, row 3","Row B, column 3","Page 3 of B","Bit 3 of B"],
+[6,"Which formula adds cells A1 and B1?","=A1+B1","A1+B1=","+A1B1","=ADD A1 B1"],
+[6,"What is a hyperlink?","A clickable link to another page","A type of cable","A printer setting","A keyboard layout"],
+[6,"Which flowchart shape shows a condition?","Diamond","Oval","Rectangle","Circle"],
+[6,"What is a cyclic algorithm?","Steps repeat several times","It has no steps","It deletes data","It has one step only"],
+[6,"Which one is a search engine?","Google","Excel","Paint","Windows"],
+[6,"What is a slide in a presentation used for?","Showing information visually","Storing a database","Compiling code","Routing traffic"],
+[6,"Phishing is...","Tricking people into giving private data","A fishing game","Speeding up the Internet","A formatting tool"],
+[7,"What is 101 in binary as a decimal number?","5","3","7","10"],
+[7,"Which Python function reads text typed by the user?","input()","read()","scan()","get()"],
+[7,"What is 7 // 2 in Python?","3","3.5","4","1"],
+[7,"The logical operator AND is true when...","Both conditions are true","At least one is true","Both are false","Exactly one is false"],
+[7,"Which tag starts an HTML paragraph?","&lt;p&gt;","&lt;br&gt;","&lt;h1&gt;","&lt;img&gt;"],
+[7,"What is 7 % 3 in Python?","1","2","0","3"],
+[8,"What does for i in range(3): print(i) print?","0, 1, 2","1, 2, 3","0, 1, 2, 3","3, 3, 3"],
+[8,"Which operator checks equality in Python?","==","=",":=","=>"],
+[8,"What is the value of not True?","False","True","None","1"],
+[8,"What does len([4, 8, 15]) return?","3","15","4","2"],
+[8,"Which loop fits when you do not know the number of repeats?","while","print","def","import"],
+[8,"What data type is 'Almaty' in Python?","str","int","float","bool"],
+[9,"What does a primary key do in a database?","Uniquely identifies each record","Encrypts the table","Sorts the table","Closes the database"],
+[9,"Which sort repeatedly picks the smallest item and puts it first?","Selection sort","Binary search","Hash table","Queue"],
+[9,"What does the SQL command SELECT do?","Retrieves data","Deletes a table","Creates a user","Shuts down the server"],
+[9,"What is [1, 2, 3][-1] in Python?","3","1","-1","Error"],
+[9,"Which protocol opens web pages securely?","HTTPS","FTP","SMTP","POP3"],
+[9,"What is a function parameter?","A value passed into a function","A loop type","A database field","A file extension"],
+[10,"Binary search on 1024 sorted items needs at most about how many steps?","10","1024","512","100"],
+[10,"What is decimal 10 in binary?","1010","1001","1100","1110"],
+[10,"What does the base case do in recursion?","Stops the recursion","Starts it","Doubles it","Hides it"],
+[10,"What is the complexity of linear search?","O(n)","O(1)","O(log n)","O(n²)"],
+[10,"Which SQL clause filters rows?","WHERE","ORDER BY","CREATE","DROP"],
+[10,"Which attack tries many passwords until one works?","Brute force","Phishing","Defragmentation","Overclocking"],
+[11,"Which data structure is FIFO?","Queue","Stack","Tree","Heap"],
+[11,"What is the complexity of merge sort?","O(n log n)","O(n)","O(1)","O(n³)"],
+[11,"Breadth-first search uses a...","Queue","Stack","Hash table","Binary tree"],
+[11,"What is a hash function used for?","Mapping data to a fixed-size value","Sorting numbers","Drawing graphs","Compressing video"],
+[11,"In machine learning, training data is used to...","Teach the model patterns","Draw the interface","Cool the processor","Encrypt the network"],
+[11,"Which keys does asymmetric encryption use?","A public and a private key","One shared secret","No keys","Only a hash"]
+];
+extra.forEach(e=>bank.push([e[0],e[1],e.slice(2),0]));
+let grade="all",cur=[];
+const pool=()=>grade==="all"?bank:bank.filter(q=>q[0]===grade);
+function pickGrade(g){grade=g;renderGrades()}
+function renderGrades(){const w=document.getElementById('grades');w.innerHTML='';["all",3,4,5,6,7,8,9,10,11].forEach(g=>{const b=document.createElement('button');b.textContent=(g===grade?'♥ ':'')+(g==="all"?'ALL':'GRADE '+g);if(g===grade)b.className='sel';b.onclick=()=>pickGrade(g);w.appendChild(b)})}
 let hp,damage,score,enemyHp,enemyMax,encounter,deck,index,busy=false,run=0,asked=0,tw=0;
 const el=id=>document.getElementById(id);
 const DOLPHIN='<svg viewBox="0 0 175 145"><use href="#dolphin"/></svg>';
 function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));el(id).classList.add('active');el('quit').style.display=(id==='menu'||id==='result')?'none':'block'}
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function later(fn,ms){const r=run;setTimeout(()=>{if(r===run)fn()},ms)}
 function newEnemy(){enemyMax=60+encounter*20;enemyHp=enemyMax}
-function startGame(){run++;hp=100;damage=25;score=0;encounter=1;newEnemy();deck=shuffle(bank);index=0;asked=0;nextQ()}
+function startGame(){run++;hp=100;damage=25;score=0;encounter=1;newEnemy();deck=shuffle(pool());index=0;asked=0;nextQ()}
 function stats(){el('hp').textContent=hp;el('dmg').textContent=damage;el('score').textContent=score;el('qehp').textContent=enemyHp}
 function typeIn(n,t){const r=++tw;n.textContent='';let i=0;(function f(){if(r!==tw)return;n.textContent=t.slice(0,++i);if(i<t.length)setTimeout(f,16)})()}
-function nextQ(){busy=false;if(hp<=0)return finish();if(index>=deck.length){deck=shuffle(bank);index=0}stats();const q=deck[index];el('progress').textContent=`ENCOUNTER ${encounter} · QUESTION ${++asked}`;typeIn(el('qtext'),`* [GRADE ${q[0]}] ${q[1]}`);el('feedback').textContent='Answer correctly to earn a turn. Survive as long as you can!';el('answers').innerHTML='';q[2].forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.innerHTML=`<span class="key">${"ABCD"[i]}.</span><span>${a}</span>`;b.onclick=()=>answer(i);el('answers').appendChild(b)});show('question')}
+function nextQ(){busy=false;if(hp<=0)return finish();if(index>=deck.length){deck=shuffle(pool());index=0}stats();const q=deck[index];cur=shuffle(q[2].map((t,i)=>[t,i===q[3]]));el('progress').textContent=`ENCOUNTER ${encounter} · QUESTION ${++asked}`;typeIn(el('qtext'),`* [GRADE ${q[0]}] ${q[1]}`);el('feedback').textContent='Answer correctly to earn a turn. Survive as long as you can!';el('answers').innerHTML='';cur.forEach(([a],i)=>{const b=document.createElement('button');b.className='answer';b.innerHTML=`<span class="key">${"ABCD"[i]}.</span><span>${a}</span>`;b.onclick=()=>answer(i);el('answers').appendChild(b)});show('question')}
 function nextTurn(){index++;nextQ()}
 function bars(){el('bhp').textContent=hp;el('ehp').textContent=enemyHp;el('pbar').style.width=hp+'%';el('enemybar').firstElementChild.style.width=(enemyHp/enemyMax*100)+'%'}
 function battleScreen(){el('round').textContent='ENCOUNTER '+encounter;el('player').className='fighter';el('enemy').className='fighter';el('enemy').querySelector('.name').textContent='VOID STAR LV '+encounter;bars();show('battle')}
 function answer(i){if(busy)return;busy=true;const q=deck[index];document.querySelectorAll('.answer').forEach(b=>b.disabled=true);
- if(i===q[3]){score++;el('feedback').textContent='✓ Correct! Byte Fin earned a turn.';later(()=>{busy=false;show('action')},650)}
- else{el('feedback').textContent=`✗ Correct answer: ${q[2][q[3]]}`;later(()=>{battleScreen();enemyTurn('Wrong answer! The void star attacks.')},1000)}}
+ if(cur[i][1]){score++;el('feedback').textContent='✓ Correct! Byte Fin earned a turn.';later(()=>{busy=false;show('action')},650)}
+ else{el('feedback').textContent=`✗ Correct answer: ${cur.find(o=>o[1])[0]}`;later(()=>{battleScreen();enemyTurn('Wrong answer! The void star attacks.')},1000)}}
 function act(type){if(busy)return;busy=true;battleScreen();const p=el('player'),e=el('enemy');
  if(type==='attack'){enemyHp=Math.max(0,enemyHp-damage);p.classList.add('lunge');e.classList.add('enemy-hit');el('log').textContent=`Byte Fin dashes forward and slashes the star for ${damage} damage!`}
  else if(type==='heal'){const old=hp;hp=Math.min(100,hp+25);p.classList.add('heal');el('log').textContent=`A healing wave surrounds Byte Fin. +${hp-old} HP! The void star cannot act this turn.`}
@@ -140,4 +218,4 @@ function travelForward(){
 }
 function quit(){run++;finish(true)}
 function finish(quit){busy=false;el('rtitle').textContent=quit?'YOU STAYED YOUR HAND':'BYTE FIN HAS FALLEN';el('rart').innerHTML=quit?DOLPHIN:'<span style="display:inline-block;transform:rotate(12deg)">'+DOLPHIN+'</span>💫';el('rtext').textContent=`You reached encounter ${encounter} and earned ${score} stars.`+(quit?' The kingdom awaits your return.':' Study your algorithms and try again!');show('result')}
-</script></body></html>
+renderGrades();</script></body></html>
