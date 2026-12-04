@@ -42,6 +42,12 @@ button:hover:not(:disabled):before,button:focus-visible:before{content:"♥";pos
 #quit{display:none;align-self:center;margin:8px;padding:6px 16px;font-size:13px;color:#fff;border-color:#fff}
 @media(max-width:620px){.screen{min-height:calc(100vh - 62px)}}
 .grades{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px}.grades button{padding:8px 14px;font-size:17px}.grades button.sel{color:#ff0;border-color:#ff0}.grades button:hover:not(:disabled):before,.grades button:focus-visible:before{display:none}
+.lang{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:5}.lang button{padding:4px 10px;font-size:13px;border-width:3px}.lang button.sel{color:#ff0;border-color:#ff0}.lang button:hover:not(:disabled):before,.lang button:focus-visible:before{display:none}
+#question,#action,#battle{background:radial-gradient(circle at 15% 25%,#4a1f8a66,transparent 40%),radial-gradient(circle at 85% 75%,#0b4a8a77,transparent 45%),#02010c;position:relative;overflow:hidden}
+#question:before,#action:before,#battle:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 90px 80px,#fff,transparent),radial-gradient(1px 1px at 160px 40px,#ffd,transparent),radial-gradient(2px 2px at 60px 130px,#bdf,transparent),radial-gradient(1px 1px at 130px 120px,#fff,transparent);background-size:200px 160px;animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.45}to{opacity:1}}#question>*,#action>*,#battle>*{position:relative;z-index:1}.question{background:rgba(0,0,0,.72)}
+.building.tree{clip-path:polygon(50% 0,100% 100%,0 100%)}.building.hill{clip-path:ellipse(50% 100% at 50% 100%)}
+.field{background:transparent}.building.pillar{clip-path:polygon(0 10%,14% 10%,14% 0,86% 0,86% 10%,100% 10%,100% 100%,0 100%);background-image:repeating-linear-gradient(0deg,transparent 0 22px,rgba(0,0,0,.35) 22px 24px)}.dg .city-glow{animation:fl .35s steps(2) infinite alternate}@keyframes fl{from{opacity:1}to{opacity:.5}}.log{background:rgba(0,0,0,.72)}
 </style></head><body><main id="game">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="dolphin" viewBox="0 0 175 145"><g stroke="#10243a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
@@ -61,20 +67,20 @@ button:hover:not(:disabled):before,button:focus-visible:before{content:"♥";pos
 <path d="M44 104L53 92L62 104L71 92L79 104L88 92L96 104" fill="none" stroke="#fff" stroke-width="4"/></symbol></defs></svg>
 <script>document.getElementById('starshape').setAttribute('points',Array.from({length:24},(_,i)=>{const r=i%2?40:68,a=(-90+i*15)*Math.PI/180;return(70+r*Math.cos(a)).toFixed(1)+','+(74+r*Math.sin(a)).toFixed(1)}).join(' '))</script>
 
-<section id="menu" class="screen active"><div class="chapter">A KAZAKHSTAN INFORMATICS ADVENTURE</div><div class="logo">INFOTALE<small style="display:block;font-size:.34em;letter-spacing:8px;margin-top:6px">THE GAME</small></div><div class="art"><svg viewBox="0 0 175 145"><use href="#dolphin"/></svg></div><h2>THE LEGEND OF BYTE FIN</h2><p class="hint">A darkness has covered the Algorithm Kingdom. Guide Byte Fin — a dolphin with legs and a sword — through a gauntlet of black-star creatures. Answer informatics questions to earn your moves.</p><p class="hint">CHOOSE YOUR GRADE</p><div class="grades" id="grades"></div><button class="primary" onclick="startGame()">▶ START</button><p class="hint">Kazakhstan informatics curriculum · Grades 3–11 · Algorithms · Python · Logic · Data · Networks</p></section>
-<section id="question" class="screen"><div class="top"><span>HP <b id="hp">100</b>　⚔ DMG <b id="dmg">25</b>　★ <b id="score">0</b>　ENEMY HP <b id="qehp">70</b></span><span id="progress">QUESTION 1</span></div><div class="chapter">BYTE FIN'S CHALLENGE</div><div class="question" id="qtext"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback">Choose the correct answer to earn a turn.</div></section>
-<section id="action" class="screen"><div class="chapter">CORRECT ANSWER — YOUR TURN</div><div class="logo" style="font-size:clamp(28px,5vw,48px)">WHAT WILL BYTE FIN DO?</div><p class="hint">Choose one action. The black star responds after your move.</p><div class="action-grid"><button class="action-card" onclick="act('attack')"><span>⚔️</span><b>ATTACK</b><small>Sword strike against the black star</small></button><button class="action-card" onclick="act('heal')"><span>💚</span><b>HEAL</b><small>Restore 25 HP</small></button><button class="action-card" onclick="act('upgrade')"><span>🛡️</span><b>UPGRADE</b><small>Increase sword damage by 10</small></button></div></section>
+<section id="menu" class="screen active"><div class="lang" id="lang"></div><div class="chapter"><span data-i="m1">A KAZAKHSTAN INFORMATICS ADVENTURE</span></div><div class="logo">INFOTALE<small style="display:block;font-size:.34em;letter-spacing:8px;margin-top:6px"><span data-i="g">THE GAME</span></small></div><div class="art"><svg viewBox="0 0 175 145"><use href="#dolphin"/></svg></div><h2><span data-i="m2">THE LEGEND OF BYTE FIN</span></h2><p class="hint"><span data-i="m3">A darkness has covered the Algorithm Kingdom. Guide Byte Fin — a dolphin with legs and a sword — through a gauntlet of black-star creatures. Answer informatics questions to earn your moves.</span></p><p class="hint"><span data-i="m4">CHOOSE YOUR GRADE</span></p><div class="grades" id="grades"></div><button class="primary" onclick="startGame()"><span data-i="m5">▶ START</span></button><p class="hint"><span data-i="m6">Kazakhstan informatics curriculum · Grades 3–11 · Algorithms · Python · Logic · Data · Networks</span></p></section>
+<section id="question" class="screen"><div class="top"><span>HP <b id="hp">100</b>　⚔ DMG <b id="dmg">25</b>　★ <b id="score">0</b>　ENEMY HP <b id="qehp">70</b></span><span id="progress">QUESTION 1</span></div><div class="chapter"><span data-i="q1">BYTE FIN'S CHALLENGE</span></div><div class="question" id="qtext"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback">Choose the correct answer to earn a turn.</div></section>
+<section id="action" class="screen"><div class="chapter"><span data-i="a1">CORRECT ANSWER — YOUR TURN</span></div><div class="logo" style="font-size:clamp(28px,5vw,48px)"><span data-i="a2">WHAT WILL BYTE FIN DO?</span></div><p class="hint"><span data-i="a3">Choose one action. The black star responds after your move.</span></p><div class="action-grid"><button class="action-card" onclick="act('attack')"><span>⚔️</span><b><span data-i="b1">ATTACK</span></b><small><span data-i="d1">Sword strike against the black star</span></small></button><button class="action-card" onclick="act('heal')"><span>💚</span><b><span data-i="b2">HEAL</span></b><small><span data-i="d2">Restore 25 HP</span></small></button><button class="action-card" onclick="act('upgrade')"><span>🛡️</span><b><span data-i="b3">UPGRADE</span></b><small><span data-i="d3">Increase sword damage by 10</span></small></button></div></section>
 <section id="battle" class="screen"><div class="top"><span>BYTE FIN HP <b id="bhp">100</b>　BLACK STAR HP <b id="ehp">70</b></span><span id="round">ENCOUNTER 1</span></div><div class="field"><div class="fighter" id="player"><div class="dolphin"><svg viewBox="0 0 175 145"><use href="#dolphin"/></svg></div><div class="name">BYTE FIN</div><div class="bar"><i id="pbar"></i></div></div><div class="fighter" id="enemy"><div class="star"><svg viewBox="0 0 140 148"><use href="#star"/></svg></div><div class="name">VOID STAR</div><div class="bar" id="enemybar"><i></i></div></div></div><div class="log" id="log">The encounter begins...</div></section>
 <section id="travel" class="screen">
- <div class="travel-head"><span>BYTE FIN IS ON THE MOVE...</span><span id="city-label">CITY DISTRICT</span></div>
+ <div class="travel-head"><span><span data-i="tm">BYTE FIN IS ON THE MOVE...</span></span><span id="city-label">CITY DISTRICT</span></div>
  <div class="city-window" id="city-window">
   <div class="city-glow"></div><div class="city-name" id="city-sign">NEON CITY</div>
   <div class="skyline" id="skyline"></div><div class="street"></div>
   <div class="hero-walk"><svg viewBox="0 0 175 145"><use href="#dolphin"/></svg></div><div class="travel-enemy" id="travel-enemy"><svg viewBox="0 0 140 148"><use href="#star"/></svg></div><div class="travel-caption" id="travel-caption">Walking to the next encounter...</div>
  </div>
 </section>
-<section id="result" class="screen"><div class="result-title" id="rtitle">VICTORY!</div><div class="art" id="rart"></div><p class="hint" id="rtext"></p><button class="primary" onclick="startGame()">PLAY AGAIN</button><button onclick="show('menu')">MAIN MENU</button></section>
-<button id="quit" onclick="quit()">✖ QUIT</button>
+<section id="result" class="screen"><div class="result-title" id="rtitle">VICTORY!</div><div class="art" id="rart"></div><p class="hint" id="rtext"></p><button class="primary" onclick="startGame()"><span data-i="pa">PLAY AGAIN</span></button><button onclick="show('menu')"><span data-i="mm">MAIN MENU</span></button></section>
+<button id="quit" onclick="quit()"><span data-i="qt">✖ QUIT</span></button>
 </main>
 <script>
 const bank=[
@@ -169,7 +175,90 @@ const extra=[
 [11,"In machine learning, training data is used to...","Teach the model patterns","Draw the interface","Cool the processor","Encrypt the network"],
 [11,"Which keys does asymmetric encryption use?","A public and a private key","One shared secret","No keys","Only a hash"]
 ];
-extra.forEach(e=>bank.push([e[0],e[1],e.slice(2),0]));
+const RU=[
+"Каким устройством набирают текст?|Клавиатура|Монитор|Колонка|Принтер",
+"Для чего нужна компьютерная мышь?|Двигать указатель и нажимать|Печатать страницы|Хранить файлы|Только играть музыку",
+"Какое устройство показывает изображение компьютера?|Монитор|Клавиатура|Мышь|Микрофон",
+"Где хранят файлы, чтобы был порядок?|В папках|В колонке|В мыши|Под экраном",
+"Какая привычка с паролем безопасна?|Держать в секрете|Сказать незнакомцу|Написать на школьной доске|Всегда ставить 1234",
+"Последовательность шагов для выполнения задачи — это...|Алгоритм|Вирус|Монитор|Принтер",
+"Какая клавиша вместе с буквой даёт заглавную букву?|=|=|=|=",
+"Какая клавиша ставит пробел между словами?|Пробел|=|=|=",
+"Незнакомец пишет тебе в интернете. Что делать?|Рассказать взрослому, которому доверяешь|Отправить адрес|Отправить своё фото|Отправить пароль",
+"Какая программа нужна для рисования?|Графический редактор|Калькулятор|Веб-сервер|Антивирус",
+"Как называется главный экран операционной системы?|Рабочий стол|Модем|Лоток принтера|Кабель питания",
+"Какое расширение обычно у простого текстового файла?|=|=|=|=",
+"Как в Scratch создают программу?|Соединяют блоки|Пишут длинное сочинение|Подключают кабели|Рисуют на бумаге",
+"Что такое цикл в программировании?|Повторение команд|Удаление файла|Сломанный кабель|Формат картинки",
+"Что такое Интернет?|Всемирная сеть компьютеров|Один огромный компьютер|Вид клавиатуры|Текстовый редактор",
+"Какая программа — веб-браузер?|=|=|=|=",
+"Что делает команда «Сохранить»?|Записывает файл, чтобы он не пропал|Выключает ПК|Удаляет файл|Увеличивает файл",
+"Какое устройство — устройство вывода?|Принтер|Клавиатура|Мышь|Сканер",
+"Что такое спрайт в Scratch?|Персонаж или объект в проекте|Вирус|Сочетание клавиш|Вид папки",
+"Какое сочетание клавиш копирует выделенный текст?|=|=|=|=",
+"Какая единица информации самая маленькая?|Бит|Байт|Килобайт|Мегабайт",
+"Сколько бит в одном байте?|=|=|=|=",
+"Какое устройство хранит данные?|USB-флешка|Мышь|Колонка|Веб-камера",
+"Какая часть компьютера обрабатывает данные?|Процессор (CPU)|Монитор|Колонка|Маршрутизатор",
+"Для чего нужна оперативная память (RAM)?|Временная память для работающих программ|Печать|Подключение к Wi-Fi|Рисование",
+"Какой алгоритм выполняет шаги подряд без выбора?|Линейный|Разветвляющийся|Циклический|Случайный",
+"Какая фигура блок-схемы обозначает начало или конец?|Овал|Ромб|Прямоугольник|Треугольник",
+"Что делает Ctrl + Z в текстовом редакторе?|Отменяет последнее действие|Копирует текст|Вставляет текст|Сохраняет как",
+"Что такое компьютерный вирус?|Вредоносная программа|Часть компьютера|Поисковая система|Вид папки",
+"Что такое расширение файла?|Окончание имени, показывающее тип файла|Размер файла|Владелец файла|Цвет папки",
+"Сеть внутри одного здания называется...|=|=|=|=",
+"Что такое URL?|Адрес веб-страницы|Клавиша клавиатуры|Формат видео|Вид вируса",
+"В электронной таблице B3 означает...|Столбец B, строка 3|Строка B, столбец 3|Страница 3 из B|Бит 3 из B",
+"Какая формула складывает ячейки A1 и B1?|=|=|=|=",
+"Что такое гиперссылка?|Ссылка для перехода на другую страницу|Вид кабеля|Настройка принтера|Раскладка клавиатуры",
+"Какая фигура блок-схемы показывает условие?|Ромб|Овал|Прямоугольник|Круг",
+"Что такое циклический алгоритм?|Шаги повторяются несколько раз|В нём нет шагов|Он удаляет данные|В нём только один шаг",
+"Что из этого — поисковая система?|=|=|=|=",
+"Для чего нужен слайд презентации?|Наглядно показывать информацию|Хранить базу данных|Компилировать код|Маршрутизировать трафик",
+"Фишинг — это...|Выманивание личных данных обманом|Игра в рыбалку|Ускорение Интернета|Инструмент форматирования"
+],KK=[
+"Мәтін теру үшін қандай құрылғы қолданылады?|Пернетақта|Монитор|Динамик|Принтер",
+"Компьютер тінтуірі не үшін керек?|Меңзерді жылжыту және басу|Беттерді басып шығару|Файлдарды сақтау|Тек музыка ойнату",
+"Компьютер суретін қандай құрылғы көрсетеді?|Монитор|Пернетақта|Тінтуір|Микрофон",
+"Тәртіп болу үшін файлдар қайда сақталады?|Қалталарда|Динамикте|Тінтуірде|Экранның астында",
+"Құпия сөзбен қауіпсіз әдет қайсы?|Құпия ұстау|Бейтаныс адамға айту|Мектеп тақтасына жазу|Әрдайым 1234 қою",
+"Тапсырманы орындау қадамдарының тізбегі — бұл...|Алгоритм|Вирус|Монитор|Принтер",
+"Әріппен бірге қай перне бас әріп жазады?|=|=|=|=",
+"Сөздер арасына бос орынды қай перне қояды?|Бос орын (Space)|=|=|=",
+"Интернетте бейтаныс адам жазды. Не істейсің?|Сенімді ересекке айтамын|Мекенжайымды жіберемін|Суретімді жіберемін|Құпия сөзді жіберемін",
+"Сурет салу үшін қандай бағдарлама қолданылады?|Графикалық редактор|Калькулятор|Веб-сервер|Антивирус",
+"Операциялық жүйенің басты экраны қалай аталады?|Жұмыс үстелі|Модем|Принтер науасы|Қуат кабелі",
+"Қарапайым мәтіндік файлдың кеңейтімі қандай?|=|=|=|=",
+"Scratch-та бағдарламаны қалай жасайды?|Блоктарды жалғайды|Ұзын шығарма жазады|Кабельдерді қосады|Қағазға салады",
+"Бағдарламалаудағы цикл дегеніміз не?|Командаларды қайталау|Файлды жою|Сынған кабель|Сурет форматы",
+"Интернет дегеніміз не?|Компьютерлердің жаһандық желісі|Бір үлкен компьютер|Пернетақта түрі|Мәтін редакторы",
+"Қайсысы веб-браузер?|=|=|=|=",
+"«Сақтау» командасы не істейді?|Файлды жоғалмас үшін жазады|Компьютерді өшіреді|Файлды жояды|Файлды үлкейтеді",
+"Қайсысы шығару құрылғысы?|Принтер|Пернетақта|Тінтуір|Сканер",
+"Scratch-тағы спрайт дегеніміз не?|Жобадағы кейіпкер немесе нысан|Вирус|Перне тіркесімі|Қалта түрі",
+"Белгіленген мәтінді қай перне тіркесімі көшіреді?|=|=|=|=",
+"Ақпараттың ең кіші өлшем бірлігі қайсы?|Бит|Байт|Килобайт|Мегабайт",
+"Бір байтта неше бит бар?|=|=|=|=",
+"Қайсысы деректерді сақтау құрылғысы?|USB-флеш жады|Тінтуір|Динамик|Веб-камера",
+"Компьютердің қай бөлігі деректерді өңдейді?|Процессор (CPU)|Монитор|Динамик|Маршрутизатор",
+"Жедел жады (RAM) не үшін керек?|Жұмыс істеп тұрған бағдарламалардың уақытша жады|Басып шығару|Wi-Fi-ға қосылу|Сурет салу",
+"Қандай алгоритм қадамдарды таңдаусыз бірінен кейін бірін орындайды?|Сызықтық|Тармақталған|Циклдік|Кездейсоқ",
+"Блок-схемада басталу немесе аяқталу қай фигурамен белгіленеді?|Сопақша|Ромб|Тіктөртбұрыш|Үшбұрыш",
+"Мәтін редакторында Ctrl + Z не істейді?|Соңғы әрекетті болдырмайды|Мәтінді көшіреді|Мәтінді қояды|Басқаша сақтайды",
+"Компьютерлік вирус дегеніміз не?|Зиянды бағдарлама|Компьютердің бөлігі|Іздеу жүйесі|Қалта түрі",
+"Файл кеңейтімі дегеніміз не?|Файл түрін көрсететін атау соңы|Файл өлшемі|Файл иесі|Қалта түсі",
+"Бір ғимарат ішіндегі желі қалай аталады?|=|=|=|=",
+"URL дегеніміз не?|Веб-беттің мекенжайы|Пернетақта пернесі|Бейне форматы|Вирус түрі",
+"Электрондық кестеде B3 нені білдіреді?|B бағаны, 3-жол|B жолы, 3-баған|B-ның 3-беті|B-ның 3-биті",
+"A1 және B1 ұяшықтарын қосатын формула қайсы?|=|=|=|=",
+"Гиперсілтеме дегеніміз не?|Басқа бетке өтуге болатын сілтеме|Кабель түрі|Принтер параметрі|Пернетақта жайлануы",
+"Блок-схемада шартты қай фигура көрсетеді?|Ромб|Сопақша|Тіктөртбұрыш|Шеңбер",
+"Циклдік алгоритм дегеніміз не?|Қадамдар бірнеше рет қайталанады|Онда қадам жоқ|Ол деректерді жояды|Онда бір ғана қадам бар",
+"Қайсысы іздеу жүйесі?|=|=|=|=",
+"Презентация слайды не үшін қажет?|Ақпаратты көрнекі көрсету|Дерекқорды сақтау|Кодты компиляциялау|Трафикті бағыттау",
+"Фишинг дегеніміз...|Алдау арқылы жеке деректерді алу|Балық аулау ойыны|Интернетті жылдамдату|Пішімдеу құралы"
+];
+extra.forEach((e,i)=>bank.push(Object.assign([e[0],e[1],e.slice(2),0],{tr:[RU[i],KK[i]]})));
 let grade="all",cur=[];
 const pool=()=>grade==="all"?bank:bank.filter(q=>q[0]===grade);
 function pickGrade(g){grade=g;renderGrades()}
@@ -181,41 +270,79 @@ function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.re
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function later(fn,ms){const r=run;setTimeout(()=>{if(r===run)fn()},ms)}
 function newEnemy(){enemyMax=60+encounter*20;enemyHp=enemyMax}
-function startGame(){run++;hp=100;damage=25;score=0;encounter=1;newEnemy();deck=shuffle(pool());index=0;asked=0;nextQ()}
+let LG=/^ru/.test(navigator.language)?1:/^kk/.test(navigator.language)?2:0;
+const K={m1:[`A KAZAKHSTAN INFORMATICS ADVENTURE`,`КАЗАХСТАНСКОЕ ПРИКЛЮЧЕНИЕ ПО ИНФОРМАТИКЕ`,`ҚАЗАҚСТАНДЫҚ ИНФОРМАТИКА САЯХАТЫ`],g:[`THE GAME`,`ИГРА`,`ОЙЫН`],m2:[`THE LEGEND OF BYTE FIN`,`ЛЕГЕНДА О БАЙТ ФИНЕ`,`БАЙТ ФИН ХИКАЯСЫ`],
+m3:[`A darkness has covered the Algorithm Kingdom. Guide Byte Fin — a dolphin with legs and a sword — through a gauntlet of black-star creatures. Answer informatics questions to earn your moves.`,`Тьма накрыла Королевство Алгоритмов. Проведи Байт Фина — дельфина с ногами и мечом — через полчища звёздных существ. Отвечай на вопросы по информатике, чтобы получать ходы.`,`Алгоритмдер патшалығын қараңғылық басты. Аяқты, қылышты дельфин Байт Финді жұлдыз-жаратылыстар арасынан алып өт. Жүріс алу үшін информатика сұрақтарына жауап бер.`],
+m4:[`CHOOSE YOUR GRADE`,`ВЫБЕРИ КЛАСС`,`СЫНЫПТЫ ТАҢДА`],m5:[`▶ START`,`▶ СТАРТ`,`▶ БАСТАУ`],
+m6:[`Kazakhstan informatics curriculum · Grades 3–11 · Algorithms · Python · Logic · Data · Networks`,`Программа информатики Казахстана · 3–11 классы · Алгоритмы · Python · Логика · Данные · Сети`,`Қазақстан информатика бағдарламасы · 3–11 сыныптар · Алгоритмдер · Python · Логика · Деректер · Желілер`],
+q1:[`BYTE FIN'S CHALLENGE`,`ИСПЫТАНИЕ БАЙТ ФИНА`,`БАЙТ ФИН СЫНАҒЫ`],a1:[`CORRECT ANSWER — YOUR TURN`,`ВЕРНО — ТВОЙ ХОД`,`ДҰРЫС — СЕНІҢ КЕЗЕГІҢ`],a2:[`WHAT WILL BYTE FIN DO?`,`ЧТО СДЕЛАЕТ БАЙТ ФИН?`,`БАЙТ ФИН НЕ ІСТЕЙДІ?`],
+a3:[`Choose one action. The star responds after your move.`,`Выбери действие. Звезда ответит после твоего хода.`,`Әрекетті таңда. Жұлдыз жауап қайтарады.`],
+b1:[`ATTACK`,`АТАКА`,`ШАБУЫЛ`],d1:[`Sword strike against the star`,`Удар мечом по звезде`,`Жұлдызға қылыш соққысы`],b2:[`HEAL`,`ЛЕЧЕНИЕ`,`ЕМДЕУ`],d2:[`Restore 25 HP`,`Восстановить 25 HP`,`25 HP қалпына келтіру`],b3:[`UPGRADE`,`УЛУЧШЕНИЕ`,`ЖАҚСАРТУ`],d3:[`Increase sword damage by 10`,`Урон меча +10`,`Қылыш күші +10`],
+tm:[`BYTE FIN IS ON THE MOVE...`,`БАЙТ ФИН В ПУТИ...`,`БАЙТ ФИН ЖОЛДА...`],pa:[`PLAY AGAIN`,`ИГРАТЬ СНОВА`,`ҚАЙТА ОЙНАУ`],mm:[`MAIN MENU`,`ГЛАВНОЕ МЕНЮ`,`БАСТЫ МӘЗІР`],qt:[`✖ QUIT`,`✖ ВЫЙТИ`,`✖ ШЫҒУ`],
+gr:[`GRADE`,`КЛАСС`,`СЫНЫП`],al:[`ALL`,`ВСЕ`,`БАРЛЫҒЫ`],en:[`ENCOUNTER`,`ВСТРЕЧА`,`КЕЗДЕСУ`],qn:[`QUESTION`,`ВОПРОС`,`СҰРАҚ`],
+fb:[`Answer correctly to earn a turn. Survive as long as you can!`,`Отвечай верно, чтобы получать ходы. Продержись как можно дольше!`,`Жүріс алу үшін дұрыс жауап бер. Мүмкіндігінше ұзақ тұр!`],
+ok:[`✓ Correct! Byte Fin earned a turn.`,`✓ Верно! Байт Фин получает ход.`,`✓ Дұрыс! Байт Фин жүріс алды.`],no:[`✗ Correct answer: `,`✗ Верный ответ: `,`✗ Дұрыс жауап: `],
+wl:[`Wrong answer! The star attacks.`,`Неверно! Звезда атакует.`,`Қате! Жұлдыз шабуылдайды.`],dd:[`The star bursts into pixels!`,`Звезда рассыпалась на пиксели!`,`Жұлдыз пиксельге айналды!`],
+wk:[`Byte Fin explores the area...`,`Байт Фин осматривает местность...`,`Байт Фин айналаны шолуда...`],ar:[`A NEW STAR BLOCKS THE ROAD!`,`НОВАЯ ЗВЕЗДА ПРЕГРАДИЛА ПУТЬ!`,`ЖАҢА ЖҰЛДЫЗ ЖОЛДЫ ТОСТЫ!`],
+rq:[`YOU STAYED YOUR HAND`,`ТЫ ОПУСТИЛ МЕЧ`,`ҚЫЛЫШТЫ ТҮСІРДІҢ`],rl:[`BYTE FIN HAS FALLEN`,`БАЙТ ФИН ПАЛ`,`БАЙТ ФИН ЖЕҢІЛДІ`],
+f0:[`VOID STAR`,`ЧЁРНАЯ ЗВЕЗДА`,`ҚАРА ЖҰЛДЫЗ`],f1:[`RED STAR`,`КРАСНАЯ ЗВЕЗДА`,`ҚЫЗЫЛ ЖҰЛДЫЗ`],f2:[`EYE STAR`,`ЗВЕЗДА-ГЛАЗ`,`КӨЗ ЖҰЛДЫЗ`],f3:[`TRIPLE-EYE STAR`,`ТРЁХГЛАЗАЯ ЗВЕЗДА`,`ҮШ КӨЗДІ ЖҰЛДЫЗ`],f4:[`STAR KING`,`КОРОЛЬ ЗВЁЗД`,`ЖҰЛДЫЗ ХАНЫ`],
+hit:d=>[`The star fires a dark spark. Byte Fin takes ${d} damage!`,`Звезда стреляет искрой. Байт Фин теряет ${d} HP!`,`Жұлдыз ұшқын атты. Байт Фин ${d} HP жоғалтты!`],
+atk:d=>[`Byte Fin dashes forward and slashes the star for ${d} damage!`,`Байт Фин бросается вперёд и бьёт звезду на ${d} урона!`,`Байт Фин жұлдызға ${d} зақым келтірді!`],
+hl:h=>[`A healing wave surrounds Byte Fin. +${h} HP! The star cannot act this turn.`,`Волна исцеления окутывает Байт Фина. +${h} HP! Звезда пропускает ход.`,`Емдік толқын Байт Финді қоршады. +${h} HP! Жұлдыз жүрмейді.`],
+up:d=>[`The sword glows brighter. Damage upgraded to ${d}!`,`Меч сияет ярче. Урон повышен до ${d}!`,`Қылыш жарқырай түсті. Күш ${d}-ге өсті!`],
+rt:(e,c,q)=>[`You reached encounter ${e} and earned ${c} stars.`+(q?` The kingdom awaits your return.`:` Study your algorithms and try again!`),`Ты дошёл до встречи ${e} и заработал ${c} звёзд.`+(q?` Королевство ждёт твоего возвращения.`:` Повтори алгоритмы и попробуй снова!`),`Сен ${e}-кездесуге жеттің, ${c} жұлдыз алдың.`+(q?` Патшалық сені күтеді.`:` Алгоритмдерді қайталап, қайта көр!`)]};
+const t=(k,...a)=>{let v=K[k];if(typeof v==='function')v=v(...a);return v[LG]};
+function applyLang(){document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t(n.dataset.i));document.documentElement.lang=['en','ru','kk'][LG];const w=el('lang');w.innerHTML='';[[1,'RU'],[2,'KZ'],[0,'EN']].forEach(([i,n])=>{const b=document.createElement('button');b.textContent=n;if(i===LG)b.className='sel';b.onclick=()=>{LG=i;sfx('pick');applyLang()};w.appendChild(b)});renderGrades()}
+function renderGrades(){const w=el('grades');w.innerHTML='';["all",3,4,5,6,7,8,9,10,11].forEach(g=>{const b=document.createElement('button');b.textContent=(g===grade?'♥ ':'')+(g==="all"?t('al'):t('gr')+' '+g);if(g===grade)b.className='sel';b.onclick=()=>pickGrade(g);w.appendChild(b)})}
+function pickGrade(g){grade=g;sfx('pick');renderGrades()}
+let AC;const SFX={hover:[[440,.04]],pick:[[523,.06],[784,.09]],start:[[392,.1],[523,.1],[784,.22]],correct:[[523,.08],[659,.08],[784,.18]],wrong:[[220,.14,'sawtooth'],[147,.3,'sawtooth']],attack:[[1100,.2,'sawtooth',120]],heal:[[523,.07,'sine'],[659,.07,'sine'],[784,.07,'sine'],[1047,.18,'sine']],upgrade:[[392,.06],[494,.06],[587,.06],[784,.06],[988,.2]],hurt:[[180,.1,'sawtooth',90],[120,.24,'square',50]],defeat:[[800,.08,'square',100],[400,.16,'sawtooth',50],[200,.3,'sawtooth',30]],step:[[150,.05,'triangle'],[100,.05,'triangle']],arrive:[[196,.12],[196,.12],[131,.35,'sawtooth']],over:[[392,.2,'triangle'],[330,.2,'triangle'],[262,.2,'triangle'],[196,.5,'triangle']],quit:[[440,.1,'sine'],[330,.25,'sine']]};
+function sfx(n){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();let x=AC.currentTime;(SFX[n]||[]).forEach(([f,d,w,g])=>{const o=AC.createOscillator(),v=AC.createGain();o.type=w||'square';o.frequency.setValueAtTime(f,x);if(g)o.frequency.exponentialRampToValueAtTime(g,x+d);v.gain.setValueAtTime(.07,x);v.gain.exponentialRampToValueAtTime(.001,x+d);o.connect(v);v.connect(AC.destination);o.start(x);o.stop(x+d);x+=d*.9})}catch(e){}}
+document.addEventListener('mouseover',e=>{if(e.target.closest&&e.target.closest('button:not(:disabled)'))sfx('hover')});
+const FOES=[[12,68,40,'#1b1033','#a66bff',2],[8,70,42,'#3a0d1d','#ff4e6a',2],[16,68,48,'#0d2b3a','#3ad6ff',1],[10,70,44,'#2b2b0d','#ffe36e',3],[20,70,50,'#000','#fff',2]];
+function mkFoe(i){const[n,o,r,f,c,e]=FOES[i];const p=Array.from({length:n*2},(_,k)=>{const R=k%2?r:o,a=(-90+k*180/n)*Math.PI/180;return(70+R*Math.cos(a)).toFixed(1)+','+(74+R*Math.sin(a)).toFixed(1)}).join(' ');
+ const eye=(x,y,rx,col)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx*.8}" fill="${col}"/>`;
+ let face=e===1?`<path d="M44 42L96 56" stroke="#ff4e6a" stroke-width="7" stroke-linecap="round"/>`+eye(70,74,17,'#fff')+`<circle cx="70" cy="76" r="8" fill="#f00"/>`:`<path d="M38 52L66 66M102 52L74 66" stroke="#ff4e6a" stroke-width="7" stroke-linecap="round"/>`+(e===3?eye(50,78,8,'#ffe36e')+eye(90,78,8,'#ffe36e')+eye(70,62,7,'#f00'):eye(52,74,10,'#ffe36e')+eye(88,74,10,'#ffe36e')+`<circle cx="56" cy="75" r="4" fill="#1b1033"/><circle cx="84" cy="75" r="4" fill="#1b1033"/>`);
+ return `<symbol id="foe${i}" viewBox="0 0 140 148"><polygon points="${p}" fill="${f}" stroke="${c}" stroke-width="4"/>${face}<path d="M44 106L53 94L62 106L71 94L79 106L88 94L96 106" fill="none" stroke="#fff" stroke-width="4"/>${i===4?`<path d="M48 24L52 8L62 18L70 4L78 18L88 8L92 24Z" fill="#ffd400" stroke="#000" stroke-width="2"/>`:''}</symbol>`}
+(function(){const h=document.createElement('div');h.innerHTML='<svg>'+FOES.map((_,i)=>mkFoe(i)).join('')+'</svg>';const d=document.querySelector('svg defs');[...h.firstChild.children].forEach(c=>d.appendChild(c))})();
+const tier=()=>Math.min(4,Math.floor((encounter-1)/2));
+function foe(){document.querySelectorAll('#enemy use,#travel-enemy use').forEach(u=>u.setAttribute('href','#foe'+tier()))}
+function startGame(){sfx('start');run++;hp=100;damage=25;score=0;encounter=1;newEnemy();deck=shuffle(pool());index=0;asked=0;nextQ()}
 function stats(){el('hp').textContent=hp;el('dmg').textContent=damage;el('score').textContent=score;el('qehp').textContent=enemyHp}
-function typeIn(n,t){const r=++tw;n.textContent='';let i=0;(function f(){if(r!==tw)return;n.textContent=t.slice(0,++i);if(i<t.length)setTimeout(f,16)})()}
-function nextQ(){busy=false;if(hp<=0)return finish();if(index>=deck.length){deck=shuffle(pool());index=0}stats();const q=deck[index];cur=shuffle(q[2].map((t,i)=>[t,i===q[3]]));el('progress').textContent=`ENCOUNTER ${encounter} · QUESTION ${++asked}`;typeIn(el('qtext'),`* [GRADE ${q[0]}] ${q[1]}`);el('feedback').textContent='Answer correctly to earn a turn. Survive as long as you can!';el('answers').innerHTML='';cur.forEach(([a],i)=>{const b=document.createElement('button');b.className='answer';b.innerHTML=`<span class="key">${"ABCD"[i]}.</span><span>${a}</span>`;b.onclick=()=>answer(i);el('answers').appendChild(b)});show('question')}
+function typeIn(n,x){const r=++tw;n.textContent='';let i=0;(function f(){if(r!==tw)return;n.textContent=x.slice(0,++i);if(i<x.length)setTimeout(f,16)})()}
+function nextQ(){busy=false;if(hp<=0)return finish();if(index>=deck.length){deck=shuffle(pool());index=0}stats();const q=deck[index];const P=q.tr&&q.tr[LG-1]?q.tr[LG-1].split('|'):[],tx=i=>P[i+1]&&P[i+1]!=='='?P[i+1]:q[2][i];cur=shuffle(q[2].map((x,i)=>[tx(i),i===q[3]]));el('progress').textContent=`${t('en')} ${encounter} · ${t('qn')} ${++asked}`;typeIn(el('qtext'),`* [${t('gr')} ${q[0]}] ${P[0]||q[1]}`);el('feedback').textContent=t('fb');el('answers').innerHTML='';cur.forEach(([a],i)=>{const b=document.createElement('button');b.className='answer';b.innerHTML=`<span class="key">${"ABCD"[i]}.</span><span>${a}</span>`;b.onclick=()=>answer(i);el('answers').appendChild(b)});show('question')}
 function nextTurn(){index++;nextQ()}
 function bars(){el('bhp').textContent=hp;el('ehp').textContent=enemyHp;el('pbar').style.width=hp+'%';el('enemybar').firstElementChild.style.width=(enemyHp/enemyMax*100)+'%'}
-function battleScreen(){el('round').textContent='ENCOUNTER '+encounter;el('player').className='fighter';el('enemy').className='fighter';el('enemy').querySelector('.name').textContent='VOID STAR LV '+encounter;bars();show('battle')}
-function answer(i){if(busy)return;busy=true;const q=deck[index];document.querySelectorAll('.answer').forEach(b=>b.disabled=true);
- if(cur[i][1]){score++;el('feedback').textContent='✓ Correct! Byte Fin earned a turn.';later(()=>{busy=false;show('action')},650)}
- else{el('feedback').textContent=`✗ Correct answer: ${cur.find(o=>o[1])[0]}`;later(()=>{battleScreen();enemyTurn('Wrong answer! The void star attacks.')},1000)}}
-function act(type){if(busy)return;busy=true;battleScreen();const p=el('player'),e=el('enemy');
- if(type==='attack'){enemyHp=Math.max(0,enemyHp-damage);p.classList.add('lunge');e.classList.add('enemy-hit');el('log').textContent=`Byte Fin dashes forward and slashes the star for ${damage} damage!`}
- else if(type==='heal'){const old=hp;hp=Math.min(100,hp+25);p.classList.add('heal');el('log').textContent=`A healing wave surrounds Byte Fin. +${hp-old} HP! The void star cannot act this turn.`}
- else{damage+=10;p.classList.add('upgrade');el('log').textContent=`The sword glows brighter. Damage upgraded to ${damage}!`}
- bars();
- later(()=>{if(type==='heal')return nextTurn();if(enemyHp<=0)return defeat();enemyTurn()},900)}
-function enemyTurn(prefix=''){el('player').className='fighter player-hit';const hit=10+encounter*3+Math.floor(Math.random()*9);hp=Math.max(0,hp-hit);el('log').textContent=(prefix?prefix+' ':'')+`The void star fires a dark spark. Byte Fin takes ${hit} damage!`;bars();later(()=>{if(hp<=0)finish();else nextTurn()},950)}
-function defeat(){el('log').textContent='The void star bursts into pixels!';score+=2;el('enemy').className='fighter dead';later(()=>{index++;encounter++;newEnemy();travelForward()},1000)}
+function battleScreen(){el('round').textContent=t('en')+' '+encounter;el('player').className='fighter';el('enemy').className='fighter';foe();el('enemy').querySelector('.name').textContent=t('f'+tier())+' LV '+encounter;bars();show('battle')}
+function answer(i){if(busy)return;busy=true;document.querySelectorAll('.answer').forEach(b=>b.disabled=true);
+ if(cur[i][1]){sfx('correct');score++;el('feedback').textContent=t('ok');later(()=>{busy=false;show('action')},650)}
+ else{sfx('wrong');el('feedback').textContent=t('no')+cur.find(o=>o[1])[0];later(()=>{battleScreen();enemyTurn(t('wl'))},1000)}}
+function act(type){if(busy)return;busy=true;sfx(type);battleScreen();const p=el('player'),e=el('enemy');
+ if(type==='attack'){enemyHp=Math.max(0,enemyHp-damage);p.classList.add('lunge');e.classList.add('enemy-hit');el('log').textContent=t('atk',damage)}
+ else if(type==='heal'){const old=hp;hp=Math.min(100,hp+25);p.classList.add('heal');el('log').textContent=t('hl',hp-old)}
+ else{damage+=10;p.classList.add('upgrade');el('log').textContent=t('up',damage)}
+ bars();later(()=>{if(type==='heal')return nextTurn();if(enemyHp<=0)return defeat();enemyTurn()},900)}
+function enemyTurn(pre=''){sfx('hurt');el('player').className='fighter player-hit';const hit=10+encounter*3+Math.floor(Math.random()*9);hp=Math.max(0,hp-hit);el('log').textContent=(pre?pre+' ':'')+t('hit',hit);bars();later(()=>{if(hp<=0)finish();else nextTurn()},950)}
+function defeat(){sfx('defeat');el('log').textContent=t('dd');score+=2;el('enemy').className='fighter dead';later(()=>{index++;encounter++;newEnemy();travelForward()},1000)}
 const cities=[
  {name:'NEON ASTANA',sky:'#25294d',sky2:'#a06b8c',sun:'#ffb5b9',build:['#393d69','#51436f','#293f58','#674c70']},
  {name:'BYTE CITY',sky:'#172e48',sky2:'#5e7890',sun:'#ffe6a1',build:['#244d62','#3d5574','#31506b','#665477']},
  {name:'PIXEL ALMATY',sky:'#39294d',sky2:'#bd7185',sun:'#ffd08a',build:['#573c68','#754b67','#3b4a68','#89576b']},
- {name:'MIDNIGHT DISTRICT',sky:'#101b39',sky2:'#514b78',sun:'#b5c5ff',build:['#263451','#3b345d','#283e50','#514267']}
+ {name:'MIDNIGHT DISTRICT',sky:'#101b39',sky2:'#514b78',sun:'#b5c5ff',build:['#263451','#3b345d','#283e50','#514267']},
+ {name:['WHISPERING FOREST','ШЕПЧУЩИЙ ЛЕС','ЫЛДИЛАҒАН ОРМАН'],shape:'tree',sky:'#0f2a2a',sky2:'#3f7a5a',sun:'#e6ffb0',build:['#1d4a2b','#285c35','#17382a','#2f6b3d']},
+ {name:['GREAT STEPPE','ВЕЛИКАЯ СТЕПЬ','ҰЛЫ ДАЛА'],shape:'hill',sky:'#2c5f9e',sky2:'#e8c77a',sun:'#fff3a0',build:['#8a7a3a','#a08c45','#7a6b32','#b09a55']},
+ {name:['UNDERGROUND DUNGEON','ПОДЗЕМЕЛЬЕ','ЖЕРАСТЫ ЗЫНДАНЫ'],shape:'dungeon',sky:'#0b0912',sky2:'#2b2138',sun:'#ff9a3c',build:['#3a3447','#2d283a','#464056','#241f2f']}
 ];
 function travelForward(){
- const city=cities[Math.floor(Math.random()*cities.length)];
- const win=el('city-window');win.classList.remove('stop');win.style.setProperty('--sky',city.sky);win.style.setProperty('--sky2',city.sky2);win.style.setProperty('--sun',city.sun);
- el('city-label').textContent=city.name;el('city-sign').textContent=city.name;
- const skyline=el('skyline');skyline.innerHTML='';
- for(let i=0;i<24;i++){const b=document.createElement('div');b.className='building';b.style.setProperty('--h',(90+Math.floor(Math.random()*180))+'px');b.style.setProperty('--w',(55+Math.floor(Math.random()*55))+'px');b.style.setProperty('--building',city.build[Math.floor(Math.random()*city.build.length)]);skyline.appendChild(b)}
- const te=el('travel-enemy');te.classList.remove('in');
- el('travel-caption').textContent='Byte Fin explores the city streets...';
- show('travel');
- later(()=>{win.classList.add('stop');te.classList.add('in');el('travel-caption').textContent='A NEW VOID STAR BLOCKS THE ROAD!';later(nextQ,1500)},2300)
+ const c=cities[Math.floor(Math.random()*cities.length)],nm=Array.isArray(c.name)?c.name[LG]:c.name,win=el('city-window');
+ win.classList.remove('stop');win.classList.toggle('dg',c.shape==='dungeon');win.style.setProperty('--sky',c.sky);win.style.setProperty('--sky2',c.sky2);win.style.setProperty('--sun',c.sun);
+ el('city-label').textContent=nm;el('city-sign').textContent=nm;
+ const sk=el('skyline');sk.innerHTML='';const sh=c.shape||'',R=(a,b)=>a+Math.floor(Math.random()*b);
+ for(let i=0;i<24;i++){const b=document.createElement('div'),sh=c.shape==='dungeon'?(Math.random()<.5?'pillar':'tree'):c.shape||'';b.className='building '+sh;b.style.setProperty('--h',(sh==='hill'?R(40,50):sh==='tree'?R(100,120):R(90,180))+'px');b.style.setProperty('--w',(sh==='hill'?R(120,100):sh==='tree'?R(40,30):R(55,55))+'px');b.style.setProperty('--building',c.build[R(0,c.build.length)]);sk.appendChild(b)}
+ foe();const te=el('travel-enemy');te.classList.remove('in');el('travel-caption').textContent=t('wk');show('travel');
+ const r=run;let n=0;const iv=setInterval(()=>{if(r!==run||++n>6)return clearInterval(iv);sfx('step')},380);
+ later(()=>{win.classList.add('stop');te.classList.add('in');sfx('arrive');el('travel-caption').textContent=t('ar');later(nextQ,1500)},2300)
 }
 function quit(){run++;finish(true)}
-function finish(quit){busy=false;el('rtitle').textContent=quit?'YOU STAYED YOUR HAND':'BYTE FIN HAS FALLEN';el('rart').innerHTML=quit?DOLPHIN:'<span style="display:inline-block;transform:rotate(12deg)">'+DOLPHIN+'</span>💫';el('rtext').textContent=`You reached encounter ${encounter} and earned ${score} stars.`+(quit?' The kingdom awaits your return.':' Study your algorithms and try again!');show('result')}
-renderGrades();</script></body></html>
+function finish(q){busy=false;sfx(q?'quit':'over');el('rtitle').textContent=t(q?'rq':'rl');el('rart').innerHTML=q?DOLPHIN:'<span style="display:inline-block;transform:rotate(12deg)">'+DOLPHIN+'</span>💫';el('rtext').textContent=t('rt',encounter,score,q);show('result')}
+applyLang();
+</script></body></html>
